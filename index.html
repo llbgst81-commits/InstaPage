@@ -1,0 +1,29 @@
+﻿<script>
+const form = document.getElementById("instaForm");
+const status = document.getElementById("status");
+
+form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const consent = document.getElementById("agree").checked;
+
+    if (!username || !consent) {
+        status.innerText = "يرجى إدخال اسم المستخدم والموافقة على السياسة";
+        return;
+    }
+
+    status.innerText = "جاري الإرسال...";
+    try {
+        const res = await fetch("https://رابط-السيرفر-هنا/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, consent })
+        });
+        const data = await res.json();
+        status.innerText = data.message;
+    } catch (err) {
+        console.error(err);
+        status.innerText = "فشل الاتصال بالسيرفر";
+    }
+});
+</script>
